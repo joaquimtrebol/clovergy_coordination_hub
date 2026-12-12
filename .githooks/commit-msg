@@ -1,0 +1,8 @@
+#!/bin/sh
+# Bloquea mensajes de commit con atribución del agente o el nombre visible de la persona (CLV-907).
+# En GitHub solo consta el usuario de GitHub. Activar una vez por clon: git config core.hooksPath .githooks
+patron='Co-Authored-By:.*(Claude|anthropic)|Claude-Session:|claude\.ai/code|Generated with \[?Claude|Requested by|claude-projects-attribution|Product Manager IoT'
+if grep -v '^#' "$1" | grep -Eiq "$patron"; then
+  echo "commit-msg: el mensaje lleva atribución del agente o un nombre visible. Déjalo solo con el texto del cambio." >&2
+  exit 1
+fi
